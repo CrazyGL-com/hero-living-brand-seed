@@ -1,0 +1,316 @@
+{
+	"name": "Living Brand Seed",
+	"slug": "living-brand-seed",
+	"version": 1,
+	"description": "Your logo grows from delicate organic contour lines \u2014 like roots reaching across paper \u2014 then settles into its solid form beside the heading. Warm cream backdrop, drifting amber pollen, and a cursor-driven breeze keep the scene quietly alive.",
+	"dependencies": [
+		"three"
+	],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"three",
+		"3d",
+		"logo",
+		"organic",
+		"growth",
+		"wellness",
+		"warm",
+		"particles"
+	],
+	"category": "Organic",
+	"featured": true,
+	"poster": "/images/heroes/living-brand-seed.png",
+	"install": {
+		"package": "@crazygl/hero-living-brand-seed"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1180,
+		"managedHeight": true,
+		"defaultHeight": 720,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"usesThree": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"interactive": true,
+		"supportsImages": true,
+		"supportsTransparency": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Grow something\nworth keeping.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "Your brand, drawn the way it ought to be \u2014 from a single quiet line into something that feels alive.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "media",
+						"label": "Media",
+						"type": "media",
+						"default": "",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>Roots first.</h2><p>The logo draws itself in, line by line, before it settles into shape.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Alive on the page.</h2><p>Soft pollen drifts on a breeze that follows your cursor.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>A brand that breathes.</h1><p>Watch your mark grow.</p>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Logo",
+				"fields": [
+					{
+						"id": "logo",
+						"label": "Logo (SVG / PNG / GLB)",
+						"type": "media",
+						"default": "https://crazygl.com/samples/crazygl.png",
+						"description": "Transparent SVG, PNG silhouette, or a 3D GLB/GLTF file. SVG/PNG silhouettes are stroked-then-filled like an organic ink drawing; GLB/GLTF assets scale up from a seed with the same organic easing."
+					},
+					{
+						"id": "useGlbMaterials",
+						"label": "Keep GLB Materials",
+						"type": "toggle",
+						"default": true,
+						"description": "When the logo is a GLB/GLTF file, keep its authored PBR materials. Turn off to apply the warm logo tint below."
+					},
+					{
+						"id": "logoColor",
+						"label": "Logo Tint",
+						"type": "color",
+						"default": "#312f2e",
+						"description": "Stroke and fill colour for SVG / PNG silhouettes. Also tints GLBs when 'Keep GLB Materials' is off."
+					},
+					{
+						"id": "logoSize",
+						"label": "Logo Size",
+						"type": "slider",
+						"default": 0.54,
+						"min": 0.4,
+						"max": 1.6,
+						"step": 0.01
+					},
+					{
+						"id": "growDuration",
+						"label": "Grow Duration",
+						"type": "slider",
+						"default": 3.5,
+						"min": 1.5,
+						"max": 8.0,
+						"step": 0.1,
+						"unit": "s",
+						"description": "Total time from seed to settled. Roots draw across the first ~70%, fill arrives across the last ~30%."
+					},
+					{
+						"id": "replayInterval",
+						"label": "Replay Interval",
+						"type": "slider",
+						"default": 12,
+						"min": 0,
+						"max": 60,
+						"step": 1,
+						"unit": "s",
+						"description": "Seconds between replays. 0 disables the loop and the logo only grows once on mount."
+					}
+				]
+			},
+			{
+				"label": "Layout",
+				"fields": [
+					{
+						"id": "layout",
+						"label": "Layout",
+						"type": "select",
+						"default": "content-left",
+						"options": [
+							{
+								"label": "Logo centered",
+								"value": "centered"
+							},
+							{
+								"label": "Logo right, content left",
+								"value": "content-left"
+							},
+							{
+								"label": "Logo left, content right",
+								"value": "content-right"
+							}
+						]
+					},
+					{
+						"id": "pointerParallax",
+						"label": "Pointer Parallax",
+						"type": "slider",
+						"default": 0.5,
+						"min": 0,
+						"max": 1.5,
+						"step": 0.02,
+						"description": "How strongly the cursor tilts the logo. 0.4-0.7 is gentle and life-like."
+					}
+				]
+			},
+			{
+				"label": "Pollen",
+				"fields": [
+					{
+						"id": "pollenCount",
+						"label": "Pollen Count",
+						"type": "slider",
+						"default": 85,
+						"min": 0,
+						"max": 120,
+						"step": 1,
+						"description": "30-60 reads as a quiet garden; above 90 starts to feel busy."
+					},
+					{
+						"id": "pollenColor",
+						"label": "Pollen Color",
+						"type": "color",
+						"default": "#f5c97a"
+					},
+					{
+						"id": "pollenSpeed",
+						"label": "Pollen Speed",
+						"type": "slider",
+						"default": 0.5,
+						"min": 0,
+						"max": 2,
+						"step": 0.02,
+						"description": "Base drift speed. 0.4-0.7 is the sweet spot \u2014 slow enough to feel alive, fast enough to be noticed."
+					},
+					{
+						"id": "pollenSize",
+						"label": "Pollen Size",
+						"type": "slider",
+						"default": 1.55,
+						"min": 0.3,
+						"max": 3,
+						"step": 0.05
+					},
+					{
+						"id": "windStrength",
+						"label": "Cursor Wind",
+						"type": "slider",
+						"default": 1.56,
+						"min": 0,
+						"max": 2,
+						"step": 0.02,
+						"description": "How much the cursor pushes the pollen horizontally. 0.5-0.8 looks like a draft from an open window."
+					}
+				]
+			},
+			{
+				"label": "Background",
+				"fields": [
+					{
+						"id": "transparentBackground",
+						"label": "Transparent background",
+						"type": "toggle",
+						"default": false
+					},
+					{
+						"id": "bgTop",
+						"label": "Background Top",
+						"type": "color",
+						"default": "#fff4e2",
+						"showWhen": {
+							"transparentBackground": false
+						}
+					},
+					{
+						"id": "bgBottom",
+						"label": "Background Bottom",
+						"type": "color",
+						"default": "#f4cfae",
+						"showWhen": {
+							"transparentBackground": false
+						}
+					}
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{
+						"id": "headingFontFamily",
+						"label": "Heading Font",
+						"type": "font",
+						"default": "Inherit",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					}
+				]
+			}
+		]
+	}
+}

@@ -1,0 +1,67 @@
+{
+	"name": "@crazygl/hero-living-brand-seed",
+	"version": "0.1.1",
+	"description": "Living Brand Seed — Your logo grows from delicate organic contour lines — like roots reaching across paper — then settles into its solid form beside the heading. Warm cream backdrop, drifting amber pollen, and a… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1",
+		"three": "^0.160.0"
+	},
+	"peerDependencies": {
+		"react": ">=18",
+		"react-dom": ">=18"
+	},
+	"license": "Apache-2.0",
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/living-brand-seed",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-living-brand-seed.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"three",
+		"3d",
+		"logo",
+		"organic",
+		"growth",
+		"wellness",
+		"warm",
+		"particles",
+		"living-brand-seed",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"interactive",
+		"frontend",
+		"component",
+		"canvas"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-living-brand-seed/issues"
+	}
+}
